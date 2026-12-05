@@ -1,18 +1,18 @@
-# Ảnh tham chiếu và phân tích qua OpenAI
+# Image Analysis and References with OpenAI
 
-Thêm `OPENAI_API_KEY` vào `.env` ở thư mục gốc ArtCraft Skills. Hai lệnh dưới đây đọc tệp này từ thư mục chạy. Dùng `--env-file` để chọn tệp khác. Chỉ gọi khi brief yêu cầu dùng OpenAI cho ảnh đó. Cả hai nhận preview JPEG hoặc PNG. Dùng preview đã xuất từ LightCraft để giữ trạng thái Develop hiện tại.
+Add `OPENAI_API_KEY` to `.env` in the ArtCraft Skills repository root. Both commands read this file from the working directory. Use `--env-file` to select a different file. Run these commands only when the brief calls for using OpenAI on the image. Both accept JPEG or PNG previews. Export the preview from LightCraft so it reflects the current Develop settings.
 
-## Phân tích ảnh
+## Analyze an Image
 
 ```bash
 cargo run --quiet -- suggest "/absolute/path/current-preview.jpg" \
   --baseline "/absolute/path/before.jpg" \
-  --brief "Chân dung cưới có chiều sâu, da tự nhiên và vùng sáng dịu"
+  --brief "A wedding portrait with depth, natural skin tones, and soft highlights"
 ```
 
-Có thể thêm `--context` trỏ tới tệp UTF-8 chứa ID control, giới hạn, giá trị hiện tại và nhận xét từ vòng trước. Lệnh in JSON với hướng thẩm mỹ, các chỉnh sửa toàn ảnh, đề xuất mask và tiêu chí kiểm tra. `target` là giá trị Develop tuyệt đối khi context xác nhận control và thang đo, còn `null` cần được đối chiếu từ preview. Mặc định dùng `gpt-5.4-mini`, gửi Responses API với `store: false`. Nếu cần model phù hợp khác, truyền `--model`.
+Optionally, use `--context` to pass a UTF-8 file with control IDs, ranges, current values, and notes from the previous pass. The command prints JSON with the visual direction, global adjustments, suggested masks, and review criteria. The `target` is an absolute Develop value when the context confirms the control and its scale. When the value is `null`, use the preview to determine an appropriate adjustment. The default model is `gpt-5.4-mini`. The command calls the Responses API with `store: false`. Use `--model` to select a different model when needed.
 
-## Tạo ảnh tham chiếu
+## Generate a Reference Image
 
 ```bash
 cargo run --quiet -- reference "/absolute/path/baseline.jpg" \
@@ -20,4 +20,4 @@ cargo run --quiet -- reference "/absolute/path/baseline.jpg" \
   --size 1536x1024 --quality high --out "/absolute/path/reference.png"
 ```
 
-Ghi trong prompt hai hoặc ba thay đổi cụ thể về hướng sáng, tương phản hay bảng màu. Nêu các chi tiết cần giữ như khuôn mặt, tay, trang phục và bối cảnh. Mặc định dùng `gpt-image-2` và kích thước `auto` nếu bỏ `--size`. Lệnh ghi PNG vào đường dẫn mới. Xem PNG bên cạnh ảnh mốc để chọn điều chỉnh có thể tái tạo trong Develop.
+Describe two or three specific changes to the direction of light, contrast, or palette. Specify details to preserve such as the face, hands, clothing, and setting. The default model is `gpt-image-2`, and the size defaults to `auto` when you omit `--size`. The command writes a PNG to a new path. Compare it with the baseline to choose adjustments you can reproduce in Develop.

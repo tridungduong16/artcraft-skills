@@ -1,26 +1,26 @@
 ---
 name: lightcraft-color-harmony
-description: Chỉnh hòa sắc ảnh trong LightCraft bằng White Balance, Color Mixer và mask theo dải màu. Dùng khi ảnh bị ám màu, nền quá rực, da lẫn màu môi trường hoặc cần một bảng màu có chủ đích.
+description: Harmonize colors in LightCraft with White Balance, the Color Mixer, and color-range masks. Use to correct a color cast, mute an overpowering background, remove reflected color from skin, or refine a palette.
 ---
 
-# Chỉnh hòa sắc trong LightCraft
+# Color Harmony in LightCraft
 
-Xem ảnh ở kích thước xem thông thường rồi chọn màu chủ đạo, màu nhấn và vùng cần giữ đúng sắc như da, váy trắng hoặc sản phẩm. Lấy chúng từ ảnh và brief. Chỉnh đến khi màu nhấn hỗ trợ điểm nhìn và nền còn đủ sắc độ để mô tả cảnh.
+View the photo at a normal size and use the image and brief to identify the dominant color, an accent color, and areas that need accurate color, such as skin, a white dress, or a product. Adjust the palette so the accent supports the focal point and the background retains enough tonal variation to show the setting.
 
-## Đọc màu trước khi chỉnh
+## Assess the Color Before Editing
 
-| Dấu hiệu | Quyết định chỉnh |
+| What you see | How to adjust it |
 | --- | --- |
-| Da, nền và vật trung tính cùng lệch màu | Kiểm tra một vùng trung tính có chi tiết, được chiếu bởi nguồn sáng chính. Chỉnh Temperature và Tint toàn ảnh, rồi đối chiếu da và vật trắng. Tránh lấy mẫu ở vùng cháy sáng hoặc vật trắng đang phản chiếu màu. |
-| Hai vùng nhận ánh sáng khác nhau | Cân White Balance theo chủ thể hoặc nguồn sáng chính. Chỉnh Temperature hoặc Tint cục bộ cho vùng lệch còn lại, giữ chênh lệch ấm lạnh có chủ đích giữa các nguồn sáng. |
-| Cây, bảng hiệu hoặc trang phục hút mắt quá mạnh | Giảm Saturation hoặc Luminance của dải màu đang tranh điểm nhìn. Nếu da, hoa hoặc trang phục dùng chung dải màu, giới hạn bằng mask. |
-| Ảnh đã cân màu nhưng các màu thiếu liên kết | Chọn một màu chủ đạo và một màu nhấn có sẵn. Dịch Hue nhẹ ở dải gây lạc tông, rồi kiểm tra chuyển độ và vật liệu thật. Color Grading chỉ cần khi thêm sắc vào vùng sáng hoặc vùng tối phục vụ brief. |
+| Skin, background, and neutral objects share a color cast | Check a neutral area with visible detail under the main light. Adjust Temperature and Tint globally, then compare the skin and white objects. Avoid sampling blown highlights or white objects with reflected color. |
+| Two areas receive different light | Set White Balance for the subject or the main light source. Adjust Temperature or Tint locally in the remaining area and preserve any intended warm-to-cool difference between the light sources. |
+| Foliage, a sign, or clothing draws too much attention | Reduce Saturation or Luminance for the competing color range. Limit the adjustment with a mask if skin, flowers, or clothing share that range. |
+| White balance is correct, but the colors feel disconnected | Choose a dominant color and an accent already in the image. Shift Hue slightly in the distracting range, then check tonal transitions and the appearance of the materials. Use Color Grading when tinting highlights or shadows serves the brief. |
 
-Ví dụ với ảnh cưới trong vườn, kiểm tra sắc da và váy trắng sau khi cân nguồn sáng chính. Nếu lá xanh gắt đang lấn gương mặt, giảm riêng độ bão hòa của lá. Nếu da đón ánh xanh từ cây, sửa ám trên vùng da đó bằng một mask riêng và đối chiếu mặt với cổ.
+For a garden wedding photo, check skin tones and the white dress after balancing the main light. If vivid leaves compete with the face, reduce foliage saturation. If foliage casts green light onto the skin, correct it with a separate mask and compare the face with the neck.
 
-## Thao tác
+## Apply the Adjustments
 
-1. Dùng [CLI Rust của ArtCraft](../../backends/lightcraft.md) để chọn ảnh, đọc Develop và lưu preview mốc. Với yêu cầu chỉ góp ý, nêu màu cần giữ, dải cần chỉnh và lý do trên preview.
-2. Tra `develop.controls` theo `color`, `mixer` hoặc `grading` trước khi dùng `develop.set`. Ví dụ `mixer.green.sat` là Saturation của dải xanh lá. Đổi một thuộc tính trước để thấy dải màu thực tế bị tác động, rồi quyết định có cần chỉnh Hue hoặc Luminance.
-3. Khi cần khoanh màu, tạo `mask.add` với `kind: "colorRange"`, lấy ID trả về rồi dùng `mask.sampleColor` ở một điểm đại diện. Kiểm tra các vật cùng dải. Có thể giới hạn vùng bằng brush hoặc thành phần subtract/intersect, rồi chỉnh `temp`, `tint`, `hue` hoặc `saturation` với `mask.adjust`. Với ám màu do ánh sáng đổ lên một vùng, brush hoặc gradient mềm thường bám đúng vùng chiếu sáng.
-4. So preview trước và sau ở cùng crop. Kiểm tra sắc da qua mặt, cổ và tay, chi tiết vùng trắng, chuyển độ của lá và vùng bão hòa cao. Nếu viền màu bị gắt hoặc màu da lệch, thu hẹp mask hoặc giảm mức chỉnh trước khi giao.
+1. Select the target photo, inspect Develop, and save a baseline preview. For an advice-only request, use the preview to identify which colors to preserve, which range to adjust, and why. [ArtCraft Rust CLI guide](../../backends/lightcraft.md)
+2. Look up `color`, `mixer`, or `grading` in `develop.controls` before using `develop.set`. For example, `mixer.green.sat` controls Saturation in the green range. Change one property first to see what it affects, then decide whether to adjust Hue or Luminance.
+3. To isolate a color, use `mask.add` with `kind: "colorRange"`, then use the returned ID with `mask.sampleColor` to sample a representative point. Check other elements in the same range. Refine the mask with a brush or a subtract or intersect component, then use `mask.adjust` to change `temp`, `tint`, `hue`, or `saturation`. For a cast caused by light falling on a particular area, a soft brush or gradient often follows the affected area better.
+4. Compare before and after previews at the same crop. Check skin tones across the face, neck, and hands, detail in whites, transitions in foliage, and highly saturated areas. Narrow the mask or reduce the adjustment if it produces harsh color edges or uneven skin tones.

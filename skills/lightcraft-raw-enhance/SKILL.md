@@ -1,24 +1,24 @@
 ---
 name: lightcraft-raw-enhance
-description: Chỉnh từng ảnh RAW, kể cả Sony ARW và ảnh cưới, trong LightCraft qua CLI Rust của ArtCraft. Dùng cho cân sáng, chỉnh màu, retouch, chuyển đen trắng, ảnh tham chiếu OpenAI hoặc chuyển TIFF 16-bit sang PhotoCraft.
+description: Edit individual RAW photos, including Sony ARW files and wedding photos, in LightCraft through the ArtCraft Rust CLI. Use for tonal and color adjustments, retouching, black-and-white conversion, OpenAI references, or a 16-bit TIFF handoff to PhotoCraft.
 ---
 
-# Chỉnh đẹp ảnh RAW trong LightCraft
+# RAW Enhancement in LightCraft
 
-Mặc định chỉnh trên một ảnh RAW đã xác nhận. Khi người dùng chỉ cần nhận xét hoặc thông số, dùng preview để giao đề xuất. Khi họ chỉ cần một ảnh tham chiếu, dùng nhánh ảnh tham chiếu rồi giao ảnh đó. Khi brief yêu cầu ba hướng để lựa chọn, mở [So sánh ba phong cách](../lightcraft-reference-chooser/SKILL.md) trước các bước chỉnh RAW.
+Work on one confirmed RAW photo by default. If the user asks only for feedback or settings, use the preview to make recommendations. If they ask only for a reference image, follow the reference workflow and deliver that image. If they ask for three styles to choose from, use Reference Chooser before editing the RAW file. [Reference Chooser](../lightcraft-reference-chooser/SKILL.md)
 
-## Quy trình
+## Workflow
 
-1. **Lấy ảnh mốc.** Xác nhận RAW theo tên, đường dẫn và ID. Mở [CLI Rust của ArtCraft](../../backends/lightcraft.md), đọc Develop gồm crop và mask, rồi xuất preview sRGB cạnh dài khoảng 1.600–1.800 px. Đọc hướng sáng, ám màu, chi tiết vùng sáng tối và vùng nào đang hút mắt.
-2. **Chọn kỹ thuật chuyên sâu theo ảnh.** Khi cần chỉnh trực tiếp, cân White Balance, Exposure, Highlights hoặc Shadows theo vấn đề toàn ảnh. Dùng profile ống kính phù hợp nếu brief cần chỉnh quang học. Sau đó đọc hướng dẫn tương ứng và áp dụng trên ảnh active qua CLI Rust.
+1. **Capture the baseline.** Confirm the RAW file by name, path, and ID. Inspect Develop, including the crop and masks, then export an sRGB preview with a long edge of about 1,600–1,800 px. Look at the direction of the light, color casts, highlight and shadow detail, and which areas draw the eye. [ArtCraft Rust CLI guide](../../backends/lightcraft.md)
+2. **Choose a technique for the image.** For direct edits, adjust White Balance, Exposure, Highlights, or Shadows according to the issues you see across the image. Use an appropriate lens profile if the brief calls for optical corrections. Follow the relevant skill below and apply it to the active photo through the Rust CLI.
 
-| Mục tiêu | Skill |
-| --- | --- |
-| Làm chủ thể nổi lên, tạo chiều sâu, dịu nền sáng | [Tạo chiều sâu bằng ánh sáng](../lightcraft-sculpt-light/SKILL.md) |
-| Cân bảng màu, sửa ám, làm dịu màu nền | [Chỉnh hòa sắc](../lightcraft-color-harmony/SKILL.md) |
-| Sửa da cục bộ, giữ kết cấu và nhận diện | [Hoàn thiện chân dung](../lightcraft-portrait-finish/SKILL.md) |
-| Tạo bản đen trắng có phân lớp sáng tối | [Chỉnh ảnh đen trắng](../lightcraft-black-and-white/SKILL.md) |
+   | Goal | Skill |
+   | --- | --- |
+   | Emphasize the subject, add depth, or tone down a bright background | [Shape Light for Depth](../lightcraft-sculpt-light/SKILL.md) |
+   | Balance the palette, correct a cast, or mute background colors | [Color Harmony](../lightcraft-color-harmony/SKILL.md) |
+   | Retouch skin locally while preserving texture and identity | [Portrait Finishing](../lightcraft-portrait-finish/SKILL.md) |
+   | Create a black-and-white version with distinct tonal layers | [Black-and-White Editing](../lightcraft-black-and-white/SKILL.md) |
 
-3. **Dùng OpenAI khi brief yêu cầu.** Khi cần phân tích qua API hoặc thử tone bằng ảnh tham chiếu, dùng [lệnh Rust và cấu hình .env](references/openai.md). Xem ảnh hoặc đề xuất trả về, rồi chọn những thay đổi khả thi trên RAW. Giữ nhận diện, hình thể, bố cục và chi tiết thật theo brief.
-4. **So trước và sau.** Render ở cùng crop, profile và kích thước. Kiểm tra da, váy trắng, vùng tối và viền mask. Khi vùng retouch nhỏ, xem ở 100%. Với yêu cầu “loop N lần”, lấy bản tốt nhất làm mốc của lượt kế tiếp. Với “N phiên bản”, bắt đầu từng hướng từ cùng Develop ban đầu.
-5. **Giao ảnh.** Khi cần bản giao ánh sáng và màu, ưu tiên JPEG sRGB đủ độ phân giải theo crop và theo định dạng người dùng yêu cầu. Với retouch cần layer, chuyển TIFF 16-bit sang [PhotoCraft](references/photocraft.md) rồi lưu PSD và bản giao phù hợp. Dùng đường dẫn đầu ra mới. Kiểm tra ảnh xuất mở được, có kích thước và profile phù hợp. Nêu thay đổi chính và đính kèm ảnh tham chiếu nếu đã tạo.
+3. **Use OpenAI when the brief calls for it.** Use the Rust commands and `.env` configuration to analyze the preview or explore a look with a reference image. Review the resulting image or suggestions, then choose changes you can reproduce on the RAW file. Preserve identity, body shape, composition, and original details according to the brief. [OpenAI analysis and reference guide](references/openai.md)
+4. **Compare before and after.** Render both with the same crop, profile, and dimensions. Review skin, white dresses, shadows, and mask edges. View small retouched areas at 100%. For a request to iterate N times, use the best version as the next round's baseline. For N separate versions, start each from the same original Develop settings.
+5. **Deliver the files.** For tonal and color edits, prefer an sRGB JPEG at the resolution appropriate for the crop, or use the format the user requests. When retouching requires layers, send a 16-bit TIFF to PhotoCraft and save a PSD and the appropriate delivery file. Write to new output paths. Verify that exported files open and have the expected dimensions and color profile. Describe the main changes and attach the reference image if you made one. [PhotoCraft handoff](references/photocraft.md)

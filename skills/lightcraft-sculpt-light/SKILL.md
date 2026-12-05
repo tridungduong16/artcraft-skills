@@ -1,34 +1,34 @@
 ---
 name: lightcraft-sculpt-light
-description: Tạo chiều sâu và dẫn mắt bằng chỉnh sáng tối cục bộ trong LightCraft. Dùng cho ảnh chân dung, ảnh cưới, ảnh ngược sáng hoặc ánh sáng phẳng khi cần làm nổi chủ thể, giữ khối gương mặt và làm dịu vùng sáng hút mắt.
+description: Shape light and shadow locally in LightCraft to add depth and guide attention. Use for portraits, wedding photos, backlit scenes, or flat light when the subject needs separation, facial contours need definition, or bright areas distract.
 ---
 
-# Tạo chiều sâu bằng ánh sáng trong LightCraft
+# Shape Light for Depth in LightCraft
 
-Khi xem ảnh ở kích thước vừa màn hình, vùng người dùng muốn nhấn nên hút mắt trước. Giữ lại hướng sáng, vùng chuyển sáng tối tạo khối và chi tiết cần thiết như viền tóc, ren, vải trắng hay phản chiếu tự nhiên. Nếu người dùng chỉ muốn nhận xét hoặc thông số, dùng preview hiện tại để chỉ rõ vùng, mask và thông số đề xuất.
+At fit-to-screen size, the area the user wants to emphasize should draw the eye first. Preserve the direction of the light, tonal transitions that describe form, and details such as rim-lit hair, lace, white fabric, and natural reflections. For requests limited to feedback or settings, use the current preview to identify the area, mask shape, and suggested values.
 
-## Đọc ảnh và chọn cách chỉnh
+## Assess the Image and Choose an Adjustment
 
-1. Xác nhận ảnh đích theo tên, đường dẫn hoặc ID trong LightCraft. Đọc `develop.get` và xuất preview mốc theo [CLI Rust của ArtCraft](../../backends/lightcraft.md). Xem cả khung để biết mắt bị kéo đi đâu, rồi xem vùng quan trọng ở kích thước lớn để phân biệt nếp da, kết cấu vải và vùng mất chi tiết.
-2. Xác định điểm muốn người xem nhìn đầu tiên, vùng đang cạnh tranh với nó và vùng tối hoặc viền sáng đang tạo khối. Với ảnh nhóm, xem sáng tối giữa các mặt trước khi quyết định nhấn riêng một người. Nếu độ sáng toàn ảnh đã hợp lý, bắt đầu bằng mask cục bộ. Nếu cả khung cùng thiếu hoặc thừa sáng, cân nhẹ toàn ảnh, render lại rồi xác định vùng cục bộ.
-3. Chọn thao tác cục bộ theo dấu hiệu trong bảng.
+1. Confirm the target photo by name, path, or ID in LightCraft. Read `develop.get` and export a baseline preview. Start with the full frame to see where attention goes, then inspect important areas at a larger size to distinguish skin folds, fabric texture, and lost detail. [ArtCraft Rust CLI guide](../../backends/lightcraft.md)
+2. Identify where the viewer should look first, what competes for attention, and which shadows or edges of light define form. In a group photo, compare the brightness of faces before emphasizing one person. If overall exposure is appropriate, start with a local mask. If the entire frame is underexposed or overexposed, make a small global correction and render again before choosing local adjustments.
+3. Choose a local adjustment based on what you see.
 
-| Dấu hiệu | Cách chỉnh | Chi tiết cần kiểm tra |
-| --- | --- | --- |
-| Gương mặt chìm trong ảnh ngược sáng | Dùng brush mềm hoặc radial vừa vùng mặt và cổ cần nâng. Tăng Exposure hoặc Shadows theo lượng chi tiết thiếu. | Chuyển sáng liền mạch giữa mặt và cổ. Giữ bóng dưới cằm, nếp da và viền sáng của tóc. |
-| Nước, trời hoặc mảng nền sáng kéo mắt khỏi chủ thể | Dùng linear cho vùng sáng trải từ mép ảnh, radial hoặc brush cho vùng khu trú. Hạ Highlights trước nếu chỉ các đỉnh sáng gây chú ý. Khi cả mảng quá sáng, giảm Exposure cục bộ. | Giữ độ sáng có lý của nguồn sáng và phản chiếu. Dùng viền mềm hoặc trừ phần giao với chủ thể nếu mask lấn vào tóc, da hay trang phục. |
-| Ánh sáng phẳng dù chủ thể đã đủ sáng | Tăng nhẹ chênh lệch sẵn có giữa mặt hướng sáng và bóng bằng hai mask nhỏ hoặc giảm sáng nền ngay sau chủ thể. | Giữ chuyển độ tự nhiên trên má và hàm. Nếu nhìn nhỏ đã thấy mảng sáng tối riêng rẽ, giảm cường độ hoặc sửa hình mask. |
+   | What you see | How to adjust it | What to check |
+   | --- | --- | --- |
+   | A face is too dark in a backlit photo | Use a soft brush or radial mask fitted to the face and neck. Raise Exposure or Shadows according to how much detail is missing. | Keep the brightness transition continuous between the face and neck. Preserve the shadow under the chin, skin folds, and the light along the hair. |
+   | Bright water, sky, or background pulls attention away from the subject | Use a linear mask for bright areas extending in from the edge, or a radial mask or brush for a localized area. Lower Highlights if the brightest points are the issue. Lower local Exposure if the entire area is too bright. | Keep the light source and reflections at a natural brightness. Use a soft edge or subtract the overlapping part of the subject if the mask spills onto hair, skin, or clothing. |
+   | Lighting is flat even though the subject is bright enough | Slightly increase the existing difference between the lit and shaded sides with two small masks, or darken the background directly behind the subject. | Preserve natural transitions across the cheek and jaw. Reduce the strength or reshape the mask if light and dark patches look disconnected at a small viewing size. |
 
-Ví dụ với cô dâu cạnh hồ, nếu mặt nước hút mắt trước, thử dịu mảng phản chiếu rồi mới quyết định có cần thêm sáng lên mặt và cổ. So chi tiết tóc ngược sáng, ren váy và vùng chuyển sáng tối trên da sau mỗi thay đổi.
+In a portrait of a bride beside a lake, if the water draws the eye first, tone down the reflections before deciding whether the face and neck need more light. Check backlit hair, dress lace, and tonal transitions on the skin after each change.
 
-## Áp dụng bằng CLI Rust của ArtCraft
+## Apply the Adjustments with the ArtCraft Rust CLI
 
-1. Chọn riêng ảnh đích bằng `library.select` với `mode: "replace"` trước khi chỉnh. Các lệnh `mask.*` tác động lên ảnh active. Kiểm tra lại ID nếu đổi ảnh trong lúc làm. Đọc `history.list` để ghi vị trí mốc trước khi thử. Nếu cần cân toàn ảnh, tra control bằng `develop.controls` rồi dùng `develop.set`.
-2. Tra tham số lệnh qua `engine.commands`. Gọi `mask.add`, đặt tên theo mục đích như `Nâng sáng mặt và cổ` hoặc `Dịu phản chiếu`. Lấy `activeMask` trả về rồi truyền rõ ID đó vào `mask.brushStroke`, `mask.adjust` hoặc `mask.addComponent`. Tạo mask riêng cho từng hiệu ứng để dễ tinh chỉnh. Brush, radial và linear dùng được khi hình vùng đã rõ. Chọn mask AI khi đường viền thực sự cần tách và phiên LightCraft có mô hình tương ứng.
-3. Tọa độ mask chuẩn hóa từ `0` đến `1`, gốc ở góc trên trái. Với crop chữ nhật có góc xoay bằng 0, tắt lật ảnh và dùng phối cảnh mặc định, đọc `crop.geometry.rect` từ `develop.get` rồi đổi điểm `(u, v)` đo trên preview đã crop thành `(x0 + u × (x1 − x0), y0 + v × (y1 − y0))`. Nếu tính bán kính radial từ preview crop, nhân từng trục với chiều rộng hoặc chiều cao tương ứng của khung crop chuẩn hóa. Với hình học khác, kiểm tra vị trí bằng một mask thử nhỏ trên preview trước khi chỉnh cả vùng.
-4. Thêm từng hiệu ứng và render lại trước khi tăng độ mạnh. So với mốc bằng preview cùng crop, góc xoay và kích thước. Nếu thử một thay đổi khiến ảnh kém hơn, giảm `amount`, sửa phạm vi mask hoặc quay lại bước đã kiểm tra bằng `history.restore` trên đúng ảnh. Khi mốc chưa có bước History để quay lại, dùng Undo cho các thao tác của lượt thử. Nếu mốc ban đầu có các bước History phía sau cần giữ, thử trên bản sao ảo để tránh thay nhánh chỉnh sửa.
+1. Select only the target photo with `library.select` and `mode: "replace"`. The `mask.*` commands act on the active photo. Recheck the ID if you switch photos. Read `history.list` to record the baseline cursor before trying changes. For a global correction, look up the control with `develop.controls` and use `develop.set`.
+2. Check command parameters with `engine.commands`. Call `mask.add` and name the mask after its purpose, such as `Brighten face and neck` or `Tone down reflections`. Pass the returned `activeMask` ID explicitly to `mask.brushStroke`, `mask.adjust`, or `mask.addComponent`. Use a separate mask for each effect so you can refine it independently. Use brush, radial, or linear masks when the area has a clear shape. Use AI masking when the edge needs precise separation and the LightCraft session has the corresponding model.
+3. Mask coordinates run from `0` to `1`, with the origin at the top left. For a rectangular crop with zero rotation, flips off, and default perspective, read `crop.geometry.rect` from `develop.get` and map the point `(u, v)` from the cropped preview to `(x0 + u × (x1 − x0), y0 + v × (y1 − y0))`. For a radial mask measured on the cropped preview, multiply the radius on each axis by the corresponding normalized crop width or height. For other geometry, verify the position with a small test mask on the preview before adjusting the full area.
+4. Add and render one effect at a time before increasing its strength. Compare with a baseline preview at the same crop, rotation, and size. If an adjustment makes the photo worse, lower `amount`, refine the mask, or use `history.restore` on the correct photo to return to the last reviewed step. If there is no baseline History step, undo the changes from that attempt. If you need to preserve History steps after the baseline cursor, work on a virtual copy to avoid branching the original edit history.
 
-## Kiểm tra trước khi giao
+## Review Before Delivery
 
-- Xem toàn khung và xác nhận điểm nhấn đúng brief. So ảnh ở kích thước lớn tại vùng chuyển giữa sáng và tối, đặc biệt quanh tóc, hàm, cổ và viền áo. Quay lại sửa nếu có quầng, đường viền mask, da bệt hoặc mảng vải trắng mất chi tiết.
-- Dừng ở phiên bản nhẹ nhất đạt hiệu quả mong muốn. Đọc lại `develop.get` để xác nhận các mask đã áp dụng trên đúng ảnh. Khi đã chỉnh trực tiếp, cho xem trước và sau và nêu các vùng đã xử lý. Xuất file khi người dùng cần bản giao.
+- Check the full frame and confirm that the focal point matches the brief. Compare light-to-shadow transitions at a larger size, especially around the hair, jaw, neck, and clothing edges. Refine the edit if you see halos, visible mask edges, smoothed-out skin, or lost detail in white fabric.
+- Stop at the lightest adjustment that achieves the intended effect. Read `develop.get` again to confirm the masks are on the correct photo. After editing, show before and after and describe the areas you adjusted. Export a file when the user needs one.

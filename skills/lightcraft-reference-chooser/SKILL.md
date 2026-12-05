@@ -1,30 +1,30 @@
 ---
 name: lightcraft-reference-chooser
-description: Tạo ba ảnh tham chiếu A, B và C từ cùng một ảnh mốc bằng CLI Rust của ArtCraft. Dùng khi người dùng muốn so ba phong cách chỉnh ảnh và chọn một hướng trước khi chỉnh RAW.
+description: Create three references labeled A, B, and C from one baseline image using the ArtCraft Rust CLI. Use when the user wants to compare three editing styles and choose a direction before editing a RAW file.
 ---
 
-# So sánh ba phong cách chỉnh ảnh
+# Compare Three Editing Styles
 
-## Chọn hướng từ cùng ảnh mốc
+## Choose Three Directions from One Baseline
 
-1. Xác nhận ảnh đích theo ID và đường dẫn hoặc dùng ảnh người dùng đã cung cấp. Với ảnh trong LightCraft, xuất một JPEG sRGB từ Develop hiện tại bằng [CLI Rust của ArtCraft](../../backends/lightcraft.md). Dùng đúng tệp ảnh mốc đó cho cả ba lượt và giữ trạng thái Develop ở bước này.
-2. Quan sát ánh sáng, bảng màu gốc, chủ thể và brief. Chọn ba hướng khác nhau rõ khi nhìn ở cùng kích thước. Phân biệt chúng bằng sắc màu, phân bố sáng tối hoặc độ tương phản. Giữ khuôn mặt, dáng, trang phục, bối cảnh và bố cục trong cùng một brief. Tập trung vào thay đổi có thể tái tạo bằng Develop, Color Mixer và mask trong LightCraft.
-3. Đặt mã A, B, C và tên ngắn cho từng hướng. Viết ba prompt UTF-8 riêng, mỗi prompt nêu hai hoặc ba thay đổi có thể thấy trên ảnh và các chi tiết phải giữ. Ví dụ với một bộ ảnh cưới ngoài trời, có thể chọn các hướng dưới đây nếu phù hợp với ảnh mốc.
+1. Confirm the target image by ID and path, or use the image the user supplied. For a LightCraft photo, export one sRGB JPEG from the current Develop settings. Use that exact file for all three references and keep the Develop settings at this stage. [ArtCraft Rust CLI guide](../../backends/lightcraft.md)
+2. Review the light, original palette, subject, and brief. Choose three directions that look distinct at the same viewing size. Differentiate them through color, the distribution of light and shadow, or contrast. Preserve the face, pose, clothing, setting, and composition across all three. Focus on changes you can reproduce with Develop, the Color Mixer, and masks in LightCraft.
+3. Label the directions A, B, and C and give each a short name. Write three separate UTF-8 prompts. In each, describe two or three visible changes and the details to preserve. For an outdoor wedding session, consider these directions if they suit the baseline.
 
-| Mã | Hướng | Khác biệt nhìn thấy |
-| --- | --- | --- |
-| A | Sáng trong | Midtones sáng, vùng trắng dịu, tông da trung tính. |
-| B | Ấm kiểu phim | Vùng sáng ấm nhẹ, nền xanh olive dịu, vùng đen mềm. |
-| C | Điện ảnh trầm | Nền tối hơn và hơi lạnh, mặt vẫn sáng, tương phản tập trung quanh chủ thể. |
+   | Label | Style | Visible differences |
+   | --- | --- | --- |
+   | A | Bright and Airy | Brighter midtones, soft whites, and neutral skin tones. |
+   | B | Warm Film Look | Slightly warm highlights, muted olive foliage, and soft blacks. |
+   | C | Moody Cinematic | A darker, slightly cooler background, with a well-lit face and contrast concentrated around the subject. |
 
-## Xuất ba ảnh bằng Rust
+## Export the Three References with Rust
 
-- Dùng thư mục đầu ra người dùng chọn hoặc tạo một thư mục riêng cho lượt này. Lưu prompt theo mã và chạy [lệnh Rust `reference`](../lightcraft-raw-enhance/references/openai.md#tạo-ảnh-tham-chiếu) ba lần. Giữ chung ảnh đầu vào, model, kích thước và chất lượng. Dùng cùng một tỉ lệ phù hợp ảnh mốc để dễ so sánh.
-- Ghi PNG thành `A.png`, `B.png` và `C.png`. Nếu một lượt lỗi, giữ các ảnh đã thành công và tiếp tục với đúng mã còn thiếu khi có thể. Khi chỉ giao được một phần, nêu mã còn thiếu và nguyên nhân.
-- Mở cả ba ảnh để đối chiếu chủ thể, bố cục và độ khác biệt của phong cách. Lưu cạnh ảnh một tệp `choices.md` ghi đường dẫn ảnh mốc hoặc RAW, ID LightCraft nếu có, tên và mô tả ngắn của từng mã, cùng tên PNG tương ứng.
+- Use the output directory the user chose or create a dedicated directory for the run. Save each prompt under its label and run `reference` three times. Use the same input file, model, size, and quality for all three. Choose one aspect ratio that suits the baseline so the results are easy to compare. [Rust reference command](../lightcraft-raw-enhance/references/openai.md#generate-a-reference-image)
+- Save the PNGs as `A.png`, `B.png`, and `C.png`. If one run fails, keep the successful outputs and retry the missing label when possible. If you can deliver only some of the images, identify the missing label and explain why.
+- Open all three results and check that the subject and composition are consistent and the styles look distinct. Save a `choices.md` alongside the images with the path to the baseline or RAW file, the LightCraft ID if available, and each label's style name, short description, and PNG filename.
 
-## Cho người dùng chọn
+## Present the Options
 
-Hiển thị lần lượt A, B và C bằng ảnh Markdown với đường dẫn tuyệt đối. Kèm mỗi ảnh một câu nêu khác biệt cụ thể và mời người dùng trả lời bằng mã hoặc tên. Kết thúc lượt sau khi gửi đủ ảnh có sẵn và chờ lựa chọn.
+Show A, B, and C in order using Markdown images with absolute paths. Add one sentence per image describing a concrete difference, and invite the user to respond with the label or style name. End the turn after sending the available options and wait for the selection.
 
-Nếu brief chỉ yêu cầu tham chiếu, xác nhận lựa chọn và trả lại đúng PNG. Nếu brief yêu cầu áp phong cách lên RAW, đọc lại `choices.md`, xác nhận ảnh đích rồi áp riêng hướng đã chọn qua [RAW Enhance](../lightcraft-raw-enhance/SKILL.md). Dùng ảnh AI làm mốc cho màu và ánh sáng, giữ chi tiết thật từ RAW. Render trước và sau ở cùng crop để kiểm tra.
+If the user asked only for references, confirm the choice and return its PNG. If they asked to apply a style to the RAW file, read `choices.md`, confirm the target photo, and apply the selected style. Use the AI reference to guide color and lighting while preserving the original RAW detail. Render before and after at the same crop for comparison. [RAW Enhancement](../lightcraft-raw-enhance/SKILL.md)

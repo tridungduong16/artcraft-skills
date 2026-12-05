@@ -1,19 +1,19 @@
 ---
 name: lightcraft-black-and-white
-description: Chuyển ảnh sang đen trắng trong LightCraft bằng B&W Mixer, tone curve và mask. Dùng khi cần tách chủ thể và nền bằng sắc xám, giữ chi tiết vùng sáng tối hoặc tạo bản monochrome có chủ đích.
+description: Convert photos to black and white in LightCraft using the B&W Mixer, tone curves, and masks. Use to separate the subject from the background in grayscale, preserve highlight and shadow detail, or create a deliberate monochrome treatment.
 ---
 
-# Chỉnh ảnh đen trắng trong LightCraft
+# Black-and-White Editing in LightCraft
 
-Đọc ảnh màu trước để biết các vật đang tách nhau nhờ màu hay nhờ độ sáng. Xác định vùng muốn hút mắt, vật cần còn chi tiết ở vùng sáng, và bóng sâu nào tạo hình. Khi màu biến mất, điều chỉnh để các vùng đó vẫn đọc được.
+Read the color image first to see where color or brightness separates elements in the frame. Identify the focal point, the highlights that need to retain detail, and the deep shadows that define form. Adjust their tones so those distinctions remain visible in grayscale.
 
-## Tạo phân lớp sắc xám
+## Separate Grayscale Tones
 
-1. Lưu preview màu. Chọn riêng ảnh đích rồi chuyển bằng `develop.treatment` với `bw: true` qua [CLI Rust của ArtCraft](../../backends/lightcraft.md). Kiểm tra bản đen trắng cơ sở ở kích thước xem thông thường. Nếu một kênh phản ứng yếu, xem lại Color Mixer và các mask giảm bão hòa có sẵn trên bản đang thử. Khi brief cần cả bản màu và bản đen trắng, tạo bản sao ảo bằng `photo.virtualCopy` và chọn ID mới.
-2. Xem cặp vùng đang nhập thành cùng sắc xám. Tra `develop.controls` của `bwMix`. Dùng `develop.set` với các kênh gốc như `bw.orange`, `bw.green` hoặc `bw.blue`, mỗi lần một dải để thấy vật nào thay đổi. Nếu da và nền dùng chung dải, dùng mask cục bộ để kiểm soát từng bên. Khi muốn thử một xuất phát điểm khác, `develop.autoBwMix` tạo bản mix tự động, rồi so với bản mốc.
-3. Chỉnh tương phản sau khi đã tách vùng. Dùng light controls hoặc `develop.curve` với `channel: "master"` để giữ khoảng chuyển trong midtones nơi có mặt và chất liệu. Dùng mask nâng hoặc hạ riêng vùng dẫn mắt. Với ảnh có váy trắng, mây hoặc da dưới nguồn sáng mạnh, xem texture vùng sáng trước khi tăng Whites. Giữ chi tiết trong vùng bóng quan trọng.
-4. Đặt grain khi brief cần chất ảnh phim. Kiểm tra ở kích thước giao và 100%, nhất là vùng trời, vùng chuyển xám trên da và đường biên có sắc màu mạnh trong bản gốc.
+1. Save a color preview. Select only the target photo, then enable black and white with `develop.treatment` and `bw: true`. Check the initial conversion at a normal viewing size. If a channel has little effect, inspect the Color Mixer and any masks that already reduce saturation. When the brief calls for both a color and a black-and-white version, create a virtual copy with `photo.virtualCopy` and select its new ID. [ArtCraft Rust CLI guide](../../backends/lightcraft.md)
+2. Find areas that have merged into the same shade of gray. Inspect the `bwMix` section with `develop.controls`. Use `develop.set` with channels such as `bw.orange`, `bw.green`, or `bw.blue`, changing one channel at a time to see which elements respond. If skin and background share a color range, use local masks to control them independently. For another starting point, use `develop.autoBwMix` and compare its automatic mix with the baseline.
+3. Adjust contrast once the tones are separated. Use the Light controls or `develop.curve` with `channel: "master"` to retain midtone transitions in faces and textured materials. Use masks to brighten or darken the areas that guide the eye. Check highlight texture on white dresses, clouds, and strongly lit skin before raising Whites. Preserve detail in important shadows.
+4. Add grain when the brief calls for a film look. Check the result at the delivery size and at 100%, especially in the sky, across grayscale transitions on the skin, and along edges with strong color contrast in the original.
 
-Ví dụ với chân dung cạnh hàng cây, da và lá có thể bằng sáng sau khi chuyển. Thử hạ kênh lá thực tế, thường là Green hoặc Yellow, sau đó so da, tóc và trang phục. Nếu kênh đó kéo theo vùng cần giữ, thu phạm vi bằng mask và dùng ít tương phản cục bộ hơn.
+In a portrait beside a row of trees, skin and foliage may become equally bright after conversion. Try lowering the channel that affects the foliage, often Green or Yellow, then check the skin, hair, and clothing. If the adjustment also affects an area you need to preserve, narrow its scope with a mask and use less local contrast.
 
-Khi chỉ cần đề xuất, nêu cặp vùng cần tách và kênh hoặc mask sẽ thử. Khi đã chỉnh, so bản đen trắng cuối với bản đen trắng cơ sở ở cùng crop. Kiểm tra viền, vùng mất chi tiết và chuyển xám trước khi xuất.
+For an advice-only request, identify the two areas to separate and the channel or mask to try. After editing, compare the final result with the initial black-and-white conversion at the same crop. Check edges, lost detail, and tonal transitions before exporting.

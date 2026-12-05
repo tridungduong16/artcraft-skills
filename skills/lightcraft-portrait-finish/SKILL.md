@@ -1,24 +1,24 @@
 ---
 name: lightcraft-portrait-finish
-description: Hoàn thiện chân dung và ảnh cưới trong LightCraft bằng heal và chỉnh cục bộ sắc da. Dùng cho đốm tạm thời, mảng da lệch màu hoặc điểm bóng dầu khi cần giữ nhận diện và kết cấu da.
+description: Finish portraits and wedding photos in LightCraft with spot healing and local skin-tone adjustments. Use for temporary blemishes, uneven color, or oily highlights while preserving the subject's identity and skin texture.
 ---
 
-# Hoàn thiện chân dung tự nhiên trong LightCraft
+# Natural Portrait Finishing in LightCraft
 
-Bắt đầu với diện mạo người trong ảnh và vùng retouch theo brief. Kiểm tra ở mức vừa khung để thấy sắc da chênh nhau ở đâu, rồi mở vùng cần chỉnh ở 100%. Giữ đặc điểm nhận diện, nốt ruồi, tàn nhang, nếp biểu cảm, đường tóc, hình thể và khác biệt tự nhiên giữa các tông da theo brief.
+Start with the person's appearance and the retouching scope in the brief. View the full image to spot uneven skin tones, then inspect the area at 100%. Preserve identifying features, moles, freckles, expression lines, the hairline, body shape, and natural differences in skin tone according to the brief.
 
-## Chọn công cụ theo dấu hiệu
+## Choose the Tool for the Problem
 
-| Dấu hiệu | Cách chỉnh |
+| What you see | How to adjust it |
 | --- | --- |
-| Một đốm nhỏ tạm thời hoặc hạt bụi | Heal với nét vừa phủ đốm. Nếu nguồn tự động kéo vào chi tiết khác, chọn da gần đó có ánh sáng và kết cấu tương tự. |
-| Má hoặc cổ có mảng ám xanh, đỏ hay tím | Dùng brush mềm. Chỉnh Tint hoặc Saturation nhẹ và so qua vùng chuyển tiếp, đặc biệt ranh giới mặt và cổ. |
-| Quầng mắt, bóng dầu hoặc mảng phản sáng nhỏ | Dùng mask riêng. Nâng nhẹ Shadows cho vùng tối thiếu chi tiết hoặc giảm Highlights trên điểm bóng. Giữ lại bóng tạo khối dưới mắt, trên má và ở cằm. |
-| Kết cấu da hơi gắt do ánh sáng chụp | Xem ở 100% và giảm Texture cục bộ khi cần. Kiểm tra lỗ chân lông và độ sắc trên mắt, môi, tóc sau khi render. |
+| A temporary blemish or speck of dust | Use Heal with a stroke just large enough to cover the spot. If the automatic source picks up another detail, sample nearby skin with similar light and texture. |
+| A green, red, or purple patch on the cheek or neck | Use a soft brush. Adjust Tint or Saturation slightly and check the transition, especially between the face and neck. |
+| Under-eye circles, oily shine, or a small reflection | Use a separate mask. Lift Shadows slightly where dark areas lack detail or lower Highlights in shiny spots. Preserve the shadows that define the area under the eyes, the cheeks, and the chin. |
+| Lighting makes skin texture look harsh | Inspect at 100% and lower Texture locally as needed. Check that pores remain visible and that eyes, lips, and hair stay sharp after rendering. |
 
-## Thao tác và kiểm tra
+## Retouch and Review
 
-1. Chọn riêng ảnh đích và lưu mốc theo [CLI Rust của ArtCraft](../../backends/lightcraft.md). Mở `view.detail` và `view.zoom100` để xác nhận các vùng nhỏ. Nếu người dùng chỉ muốn góp ý, đánh dấu vùng trong mô tả và đề xuất cách chỉnh.
-2. Dùng `spot.add` với `mode: "heal"` và `points` chuẩn hóa. `size` là phần của cạnh dài. Nếu đặt nguồn bằng `source`, nó là độ lệch `[dx, dy]` tính từ điểm đích. Xem từng điểm trong preview và dùng `spot.update` khi cần sửa nguồn. Khi LightCraft đã có YuNet, `spot.findBlemishes` với `add: false` có thể gợi ý điểm để xem. Duyệt thủ công và dùng heal riêng lẻ cho những điểm được chọn.
-3. Để sửa mảng, tạo một brush bằng `mask.add`, dùng ID đó với `mask.brushStroke` và `mask.adjust`. Tách mảng lệch màu khỏi mảng cần đổi sáng để điều chỉnh từng phần độc lập. Kiểm tra sắc da ở cùng độ phóng đại và ánh sáng so với bản mốc.
-4. So trước và sau ở toàn khung và 100%. Xem có vệt lặp da, mép heal, quầng mask hoặc chuyển màu bị đứt quanh hàm và mép tóc. Với retouch cần layer riêng, chuyển theo phần PhotoCraft trong [raw-enhance](../lightcraft-raw-enhance/SKILL.md) nếu người dùng yêu cầu.
+1. Select only the target photo and save a baseline. Open `view.detail` and `view.zoom100` to inspect the small areas. For an advice-only request, describe the areas and suggest adjustments. [ArtCraft Rust CLI guide](../../backends/lightcraft.md)
+2. Use `spot.add` with `mode: "heal"` and normalized `points`. The `size` is a fraction of the long edge. If you set `source`, pass the offset `[dx, dy]` from the target point. Review each spot in the preview and use `spot.update` to refine the source as needed. If YuNet is available, `spot.findBlemishes` with `add: false` can suggest candidates. Review them manually and heal the selected spots individually.
+3. For a patch of uneven tone, create a brush with `mask.add` and use its ID with `mask.brushStroke` and `mask.adjust`. Give color and brightness corrections separate masks so you can adjust each independently. Compare skin tones with the baseline at the same magnification and lighting.
+4. Compare before and after at full frame and at 100%. Look for repeated skin texture, visible healing edges, mask halos, or abrupt color transitions around the jaw and hairline. If the user needs separate retouching layers, follow the PhotoCraft handoff in the RAW Enhancement skill. [RAW Enhancement](../lightcraft-raw-enhance/SKILL.md)
