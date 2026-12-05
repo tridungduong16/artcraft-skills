@@ -1,68 +1,68 @@
 # ArtCraft Skills
 
-Bộ khung Rust để tổ chức các skill chỉnh sửa ảnh. Cấu trúc lấy ý tưởng từ [photo-editing-craft](https://github.com/aipiratesMunich/photo-editing-craft).
+A Rust starter repository for organizing photo-editing skills. Its layout draws on [photo-editing-craft](https://github.com/aipiratesMunich/photo-editing-craft).
 
-Ý tưởng của repo mẫu là tách hướng dẫn chỉnh ảnh khỏi công cụ thực thi. Recipe mô tả các bước chỉnh sửa có thể lặp lại. Khi có backend, quy trình có thể chạy các bước đó rồi kiểm tra ảnh đầu ra theo tiêu chí của recipe.
+Skills guide editing decisions. Recipes describe repeatable steps that an editing backend can run and define how to check the resulting image.
 
-## Ví dụ trước và sau khi chỉnh
+## Before and After Examples
 
-Các ví dụ dùng chung một ảnh chân dung ngoài trời tạo bằng AI. Các bản chỉnh được xuất từ LightCraft.
+Every example starts from the same AI-generated outdoor portrait. The edited versions were exported from LightCraft.
 
-### [Chỉnh đẹp ảnh RAW](skills/lightcraft-raw-enhance/SKILL.md)
+### [RAW Enhancement](skills/lightcraft-raw-enhance/SKILL.md)
 
-Cân bằng trắng, nâng sáng gương mặt và giảm vùng sáng để giữ chi tiết trên áo.
+Correct the white balance, brighten the face, and lower highlights to preserve detail in the shirt.
 
-| Trước | Sau |
+| Before | After |
 | --- | --- |
-| ![Chân dung ban đầu với mặt hơi tối và ám vàng xanh](docs/examples/before.jpg) | ![Chân dung sau khi cân sáng và cân bằng trắng](docs/examples/raw-enhance-after.jpg) |
+| ![Original portrait with a slightly dark face and a yellow-green cast](docs/examples/before.jpg) | ![Portrait with a brighter face and corrected white balance](docs/examples/raw-enhance-after.jpg) |
 
-### [Tạo chiều sâu bằng ánh sáng](skills/lightcraft-sculpt-light/SKILL.md)
+### [Shape Light for Depth](skills/lightcraft-sculpt-light/SKILL.md)
 
-Dùng mask nâng sáng gương mặt và hạ vùng phản chiếu phía sau để dẫn mắt về chủ thể.
+Use masks to brighten the face and tone down the reflections in the background so attention stays on the subject.
 
-| Trước | Sau |
+| Before | After |
 | --- | --- |
-| ![Gương mặt trong bóng râm và vùng phản chiếu sáng ở hậu cảnh](docs/examples/before.jpg) | ![Gương mặt sáng hơn và vùng phản chiếu dịu hơn sau khi chỉnh bằng mask](docs/examples/sculpt-light-after.jpg) |
+| ![Face in shade with bright reflections on the water](docs/examples/before.jpg) | ![Brighter face and muted reflections after local adjustments](docs/examples/sculpt-light-after.jpg) |
 
-### [Chỉnh hòa sắc](skills/lightcraft-color-harmony/SKILL.md)
+### [Color Harmony](skills/lightcraft-color-harmony/SKILL.md)
 
-Giảm ám vàng xanh trên da và áo, rồi dùng Color Mixer làm dịu màu lá.
+Reduce the yellow-green cast on the skin and shirt, then use the Color Mixer to mute the foliage.
 
-| Trước | Sau |
+| Before | After |
 | --- | --- |
-| ![Chân dung với tông vàng xanh từ ánh sáng phản chiếu của tán lá](docs/examples/before.jpg) | ![Sắc da và áo trung tính hơn, màu lá dịu hơn](docs/examples/color-harmony-after.jpg) |
+| ![Portrait with a yellow-green cast from light reflected by foliage](docs/examples/before.jpg) | ![More neutral skin and shirt tones with less saturated foliage](docs/examples/color-harmony-after.jpg) |
 
-### [Hoàn thiện chân dung](skills/lightcraft-portrait-finish/SKILL.md)
+### [Portrait Finishing](skills/lightcraft-portrait-finish/SKILL.md)
 
-Cận cảnh cùng một vùng da trước và sau khi dùng Heal để xử lý đốm nhỏ và giữ kết cấu da.
+Compare the same close-up before and after using Heal to remove small blemishes while preserving skin texture.
 
-| Trước | Sau |
+| Before | After |
 | --- | --- |
-| ![Cận cảnh má với các đốm nhỏ trước khi dùng Heal](docs/examples/portrait-finish-before.jpg) | ![Cận cảnh má sau khi xử lý đốm, vẫn thấy kết cấu da](docs/examples/portrait-finish-after.jpg) |
+| ![Close-up of the cheek with small blemishes](docs/examples/portrait-finish-before.jpg) | ![Close-up of the cheek after healing, with skin texture still visible](docs/examples/portrait-finish-after.jpg) |
 
-### [Chỉnh ảnh đen trắng](skills/lightcraft-black-and-white/SKILL.md)
+### [Black-and-White Editing](skills/lightcraft-black-and-white/SKILL.md)
 
-Dùng B&W Mixer để tách sắc độ da và tán lá, giữ chi tiết trên áo.
+Use the B&W Mixer to separate skin tones from foliage in grayscale and preserve detail in the shirt.
 
-| Trước | Sau |
+| Before | After |
 | --- | --- |
-| ![Ảnh màu với áo sáng và tán lá xanh](docs/examples/before.jpg) | ![Ảnh đen trắng với gương mặt và áo nổi trên nền lá tối hơn](docs/examples/black-and-white-after.jpg) |
+| ![Color portrait with a light shirt and green foliage](docs/examples/before.jpg) | ![Black-and-white portrait with the face and shirt standing out against darker foliage](docs/examples/black-and-white-after.jpg) |
 
-### [So sánh ba phong cách chỉnh ảnh](skills/lightcraft-reference-chooser/SKILL.md)
+### [Compare Three Editing Styles](skills/lightcraft-reference-chooser/SKILL.md)
 
-Ba bản dựng trong LightCraft minh họa cách so sánh màu và ánh sáng trước khi chọn phong cách.
+Three LightCraft renders show how to compare color and lighting before choosing a style.
 
-| Trước | Sau · A. Sáng trong |
+| Before | After · A. Bright and Airy |
 | --- | --- |
-| ![Ảnh mốc chung để so sánh ba phong cách](docs/examples/before.jpg) | ![Phương án A với vùng trung gian sáng và sắc da trung tính](docs/examples/reference-a.jpg) |
+| ![Original portrait used for all three styles](docs/examples/before.jpg) | ![Option A with bright midtones and neutral skin tones](docs/examples/reference-a.jpg) |
 
-| Sau · B. Ấm kiểu phim | Sau · C. Điện ảnh trầm |
+| After · B. Warm Film Look | After · C. Moody Cinematic |
 | --- | --- |
-| ![Phương án B với sắc ấm, nền xanh olive và vùng tối mềm](docs/examples/reference-b.jpg) | ![Phương án C với nền tối lạnh hơn và ánh sáng tập trung vào gương mặt](docs/examples/reference-c.jpg) |
+| ![Option B with warm tones, olive foliage, and soft shadows](docs/examples/reference-b.jpg) | ![Option C with a darker, cooler background and light focused on the face](docs/examples/reference-c.jpg) |
 
-## Chạy thử
+## Quick Start
 
-Cần Rust 1.85 trở lên và Cargo. Cài `lightcraft-cli` hoặc đặt `LIGHTCRAFT_CLI` thành đường dẫn executable. Mở LightCraft với `--control 7980` để chỉnh trong thư viện hiện tại.
+You need Rust 1.85 or later and Cargo. Install `lightcraft-cli` or set `LIGHTCRAFT_CLI` to the executable path. Launch LightCraft with `--control 7980` to edit photos in the open library.
 
 ```sh
 cargo build
@@ -71,24 +71,24 @@ cargo run -- --version
 cargo run --quiet -- lightcraft run --connect ui.inspect '{}'
 ```
 
-Bắt đầu từ [raw-enhance](skills/lightcraft-raw-enhance/SKILL.md), điểm vào cho bốn hướng chỉnh ảnh. Xem [cách chạy LightCraft](backends/lightcraft.md) để chọn, xem và chỉnh ảnh qua CLI.
+Start with [RAW Enhancement](skills/lightcraft-raw-enhance/SKILL.md) to choose among the four specialized editing workflows. The [LightCraft CLI guide](backends/lightcraft.md) covers selecting, inspecting, and editing photos from the command line.
 
-Để dùng `suggest` hoặc `reference`, đặt `OPENAI_API_KEY` trong `.env` tại thư mục chạy. Xem [ví dụ OpenAI](skills/lightcraft-raw-enhance/references/openai.md). Dùng [Reference Chooser](skills/lightcraft-reference-chooser/SKILL.md) để tạo ba hướng từ cùng một ảnh mốc và duyệt trước khi chỉnh RAW.
+To use `suggest` or `reference`, set `OPENAI_API_KEY` in a `.env` file in your working directory. See the [OpenAI examples](skills/lightcraft-raw-enhance/references/openai.md) for both commands. Use [Reference Chooser](skills/lightcraft-reference-chooser/SKILL.md) to generate three styles from the same baseline image and review them before editing the RAW file.
 
-## Cấu trúc repo
+## Repository Layout
 
 ```text
 artcraft-skills/
 ├── Cargo.toml
 ├── src/
-│   └── main.rs       # Điểm vào của CLI Rust
-├── skills/           # Skill dành cho agent, mỗi skill một thư mục
-├── craft/            # Hướng dẫn chỉnh ảnh dùng chung
-├── recipes/          # Các bước chỉnh sửa có thể chạy lại
-├── backends/         # Tài liệu tích hợp với công cụ chỉnh ảnh
-├── docs/examples/    # Ảnh minh họa trước và sau trong README
+│   └── main.rs       # Rust CLI entry point
+├── skills/           # Agent skills, one directory per skill
+├── craft/            # Shared photo-editing guidance
+├── recipes/          # Repeatable editing steps
+├── backends/         # Editor integration guides
+├── docs/examples/    # Before and after images for the README
 └── tests/
-    └── fixtures/     # Ảnh mẫu để kiểm tra kết quả
+    └── fixtures/     # Sample images for checking results
 ```
 
-Mỗi skill có điểm vào `skills/<ten-skill>/SKILL.md`. Đặt hướng dẫn riêng của từng tích hợp trong `backends/` để các skill dùng chung.
+Each skill starts at `skills/<skill-name>/SKILL.md`. Keep integration-specific instructions in `backends/` so skills can share them.
