@@ -6,15 +6,15 @@ Bộ khung Rust để tổ chức các skill chỉnh sửa ảnh. Cấu trúc l�
 
 ## Ví dụ trước và sau khi chỉnh
 
-Các ví dụ dùng chung một ảnh PNG chân dung cưới tạo bằng AI. Các bản chỉnh được xuất từ LightCraft.
+Các ví dụ dùng chung một ảnh chân dung ngoài trời tạo bằng AI. Các bản chỉnh được xuất từ LightCraft.
 
 ### [Chỉnh đẹp ảnh RAW](skills/lightcraft-raw-enhance/SKILL.md)
 
-Cân bằng trắng, nâng sáng gương mặt và dịu vùng sáng để giữ chi tiết trên váy.
+Cân bằng trắng, nâng sáng gương mặt và giảm vùng sáng để giữ chi tiết trên áo.
 
 | Trước | Sau |
 | --- | --- |
-| ![Chân dung cưới ban đầu với mặt hơi tối và ám vàng xanh](docs/examples/before.jpg) | ![Chân dung sau khi cân sáng và cân bằng trắng](docs/examples/raw-enhance-after.jpg) |
+| ![Chân dung ban đầu với mặt hơi tối và ám vàng xanh](docs/examples/before.jpg) | ![Chân dung sau khi cân sáng và cân bằng trắng](docs/examples/raw-enhance-after.jpg) |
 
 ### [Tạo chiều sâu bằng ánh sáng](skills/lightcraft-sculpt-light/SKILL.md)
 
@@ -26,11 +26,11 @@ Dùng mask nâng sáng gương mặt và hạ vùng phản chiếu phía sau đ�
 
 ### [Chỉnh hòa sắc](skills/lightcraft-color-harmony/SKILL.md)
 
-Giảm ám vàng xanh trên da và váy, rồi dùng Color Mixer làm dịu màu lá.
+Giảm ám vàng xanh trên da và áo, rồi dùng Color Mixer làm dịu màu lá.
 
 | Trước | Sau |
 | --- | --- |
-| ![Chân dung với tông vàng xanh từ ánh sáng phản chiếu của tán lá](docs/examples/before.jpg) | ![Sắc da và váy trung tính hơn, màu lá dịu hơn](docs/examples/color-harmony-after.jpg) |
+| ![Chân dung với tông vàng xanh từ ánh sáng phản chiếu của tán lá](docs/examples/before.jpg) | ![Sắc da và áo trung tính hơn, màu lá dịu hơn](docs/examples/color-harmony-after.jpg) |
 
 ### [Hoàn thiện chân dung](skills/lightcraft-portrait-finish/SKILL.md)
 
@@ -42,11 +42,11 @@ Cận cảnh cùng một vùng da trước và sau khi dùng Heal để xử lý
 
 ### [Chỉnh ảnh đen trắng](skills/lightcraft-black-and-white/SKILL.md)
 
-Dùng B&W Mixer để tách sắc độ da và tán lá, giữ chi tiết trên váy.
+Dùng B&W Mixer để tách sắc độ da và tán lá, giữ chi tiết trên áo.
 
 | Trước | Sau |
 | --- | --- |
-| ![Ảnh màu với da, váy trắng và tán lá xanh](docs/examples/before.jpg) | ![Ảnh đen trắng với gương mặt và váy nổi trên nền lá tối hơn](docs/examples/black-and-white-after.jpg) |
+| ![Ảnh màu với áo sáng và tán lá xanh](docs/examples/before.jpg) | ![Ảnh đen trắng với gương mặt và áo nổi trên nền lá tối hơn](docs/examples/black-and-white-after.jpg) |
 
 ### [So sánh ba phong cách chỉnh ảnh](skills/lightcraft-reference-chooser/SKILL.md)
 
